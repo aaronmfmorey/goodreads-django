@@ -1,0 +1,98 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Edit Book - Goodreads Data Manager{% endblock %}
+
+{% block content %}
+<div class="form-section">
+    <h2>Edit Book: {{ book.title|default:book.book_id }}</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <h3 style="margin-top: 20px; margin-bottom: 15px; color: #2c3e50;">Book Information</h3>
+        <div class="form-group">
+            <label for="{{ book_form.book_id.id_for_label }}">Book ID</label>
+            {{ book_form.book_id }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ book_form.title.id_for_label }}">Title</label>
+            {{ book_form.title }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ book_form.author.id_for_label }}">Author</label>
+            {{ book_form.author }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ book_form.isbn.id_for_label }}">ISBN</label>
+            {{ book_form.isbn }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ book_form.isbn13.id_for_label }}">ISBN13</label>
+            {{ book_form.isbn13 }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ book_form.my_rating.id_for_label }}">My Rating</label>
+            {{ book_form.my_rating }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ book_form.date_read.id_for_label }}">Date Read</label>
+            {{ book_form.date_read }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ book_form.my_review.id_for_label }}">My Review</label>
+            {{ book_form.my_review }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ book_form.original_publication_year.id_for_label }}">Original Publication Year</label>
+            {{ book_form.original_publication_year }}
+        </div>
+        
+        <h3 style="margin-top: 30px; margin-bottom: 15px; color: #2c3e50;">Metadata</h3>
+        <div class="form-group">
+            <label for="{{ meta_form.bookshop_slug.id_for_label }}">Bookshop Slug</label>
+            {{ meta_form.bookshop_slug }}
+        </div>
+        
+        <div class="form-group">
+            <label style="display: flex; align-items: center;">
+                {{ meta_form.no_bookshop }}
+                No Bookshop
+            </label>
+        </div>
+        
+        <h3 style="margin-top: 30px; margin-bottom: 15px; color: #2c3e50;">Re-reads</h3>
+        {{ reread_formset.management_form }}
+        <div id="rereads-container">
+            {% for form in reread_formset %}
+            <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                {% if form.DELETE %}
+                    {{ form.DELETE }}
+                    <label style="margin: 0;">Delete</label>
+                {% endif %}
+                {% if form.id %}
+                    {{ form.id }}
+                {% endif %}
+                <label style="flex: 1; margin: 0;">
+                    Date Read:
+                    {{ form.date_read }}
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div style="margin-top: 30px; display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-success">Save Changes</button>
+            <a href="{% url 'book_list' %}" class="btn btn-primary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
