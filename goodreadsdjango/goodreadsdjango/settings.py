@@ -77,7 +77,7 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         # Point to existing database in project root
-        "NAME": BASE_DIR.parent / "db.sqlite3",
+        "NAME": BASE_DIR / "goodreads.db",
     }
 }
 

@@ -50,7 +50,7 @@ def book_edit(request, book_id):
                 obj.delete()
             
             messages.success(request, 'Book updated successfully!')
-            return redirect('book_list')
+            return redirect('books:book_list')
     else:
         book_form = GoodreadsForm(instance=book)
         meta_form = GoodreadsMetaForm(instance=meta)

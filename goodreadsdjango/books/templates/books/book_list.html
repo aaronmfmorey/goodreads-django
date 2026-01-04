@@ -29,7 +29,7 @@
                 <td>{{ book.date_read|default:"—" }}</td>
                 <td>{{ book.original_publication_year|default:"—" }}</td>
                 <td>
-                    <a href="{% url 'book_edit' book.book_id %}" class="btn btn-primary">Edit</a>
+                    <a href="{% url 'books:book_edit' book.book_id %}" class="btn btn-primary">Edit</a>
                 </td>
             </tr>
             {% empty %}
